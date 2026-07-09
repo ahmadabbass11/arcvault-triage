@@ -1,0 +1,89 @@
+[
+  {
+    "id": 1,
+    "source": "Email",
+    "raw_message": "Hi, I tried logging in this morning and keep getting a 403 error. My account is arcvault.io/user/jsmith. This started after your update last Tuesday.",
+    "category": "Bug Report",
+    "priority": "Medium",
+    "confidence_score": 85,
+    "core_issue": "User is experiencing a 403 error when trying to log in after a recent update.",
+    "identifiers": [
+      "arcvault.io/user/jsmith",
+      "403 error"
+    ],
+    "urgency_signal": "Medium urgency due to login failure affecting user access.",
+    "routing_destination": "Engineering",
+    "escalation_flag": false,
+    "summary": "The customer is unable to log in to their account due to a 403 error. This issue began after a recent update last Tuesday. It is important to investigate the cause of this error to restore access."
+  },
+  {
+    "id": 2,
+    "source": "Web Form",
+    "raw_message": "We'd love to see a bulk export feature for our audit logs. We're a compliance-heavy org and this would save us hours every month.",
+    "category": "Feature Request",
+    "priority": "Medium",
+    "confidence_score": 85,
+    "core_issue": "The customer is requesting a bulk export feature for audit logs.",
+    "identifiers": [
+      "audit logs",
+      "bulk export"
+    ],
+    "urgency_signal": "Medium urgency due to the compliance-heavy nature of their organization.",
+    "routing_destination": "Product",
+    "escalation_flag": false,
+    "summary": "The customer is interested in a bulk export feature for audit logs to improve efficiency in their compliance processes. Implementing this feature could save them significant time each month."
+  },
+  {
+    "id": 3,
+    "source": "Support Portal",
+    "raw_message": "Invoice #8821 shows a charge of $1,240 but our contract rate is $980/month. Can someone look into this?",
+    "category": "Billing Issue",
+    "priority": "Medium",
+    "confidence_score": 85,
+    "core_issue": "The customer is disputing an invoice charge that exceeds their contracted rate.",
+    "identifiers": [
+      "Invoice #8821",
+      "$1,240",
+      "$980/month"
+    ],
+    "urgency_signal": "Medium urgency due to the financial discrepancy.",
+    "routing_destination": "Billing",
+    "escalation_flag": false,
+    "summary": "The customer has raised a billing issue regarding Invoice #8821, which reflects a charge of $1,240. They believe this amount is incorrect based on their contracted rate of $980 per month and are requesting assistance to resolve the discrepancy."
+  },
+  {
+    "id": 4,
+    "source": "Email",
+    "raw_message": "I'm not sure if this is the right place to ask, but is there a way to set up SSO with Okta? We're evaluating switching our auth provider.",
+    "category": "Technical Question",
+    "priority": "Medium",
+    "confidence_score": 85,
+    "core_issue": "The customer is inquiring about setting up SSO with Okta as their authentication provider.",
+    "identifiers": [
+      "SSO",
+      "Okta",
+      "auth provider"
+    ],
+    "urgency_signal": "Medium urgency as the customer is evaluating a switch in their authentication provider.",
+    "routing_destination": "Support / IT",
+    "escalation_flag": false,
+    "summary": "The customer is looking for guidance on configuring SSO with Okta. This inquiry suggests they are considering a change in their authentication provider, which may impact their current setup."
+  },
+  {
+    "id": 5,
+    "source": "Web Form",
+    "raw_message": "Your dashboard stopped loading for us around 2pm EST. Checked our end — it's definitely on yours. Multiple users affected.",
+    "category": "Incident/Outage",
+    "priority": "High",
+    "confidence_score": 90,
+    "core_issue": "The dashboard is not loading for multiple users.",
+    "identifiers": [
+      "2pm EST",
+      "dashboard"
+    ],
+    "urgency_signal": "High urgency due to multiple users being affected.",
+    "routing_destination": "Escalation",
+    "escalation_flag": true,
+    "summary": "The customer reports that their dashboard stopped loading around 2pm EST and confirms that the issue is on the company's end. This incident affects multiple users, indicating a potential outage that needs immediate attention."
+  }
+]
