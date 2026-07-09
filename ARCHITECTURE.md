@@ -19,7 +19,8 @@ arcvault-triage/
 ├── requirements.txt
 ├── .env.example
 ├── README.md
-└── architecture_writeup.md
+├── PromptDoc.md
+└── ARCHITECTURE.md
 ```
 
 ### main.py

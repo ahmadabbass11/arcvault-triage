@@ -5,11 +5,20 @@ from openai import OpenAI
 import re
 
 
+MODEL_NAME = "gpt-4o-mini"
+CONFIDENCE_ESCALATION_THRESHOLD = 70
+BILLING_DISCREPANCY_THRESHOLD = 500
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = os.getenv("OPENAI_API_KEY")
 
+if not api_key:
+    raise ValueError("OPENAI_API_KEY is missing. Please add it to your .env file.")
 
+client = OpenAI(api_key=api_key)
+
+# Allowed model outputs. These are used to validate the LLM response
+# and prevent unexpected categories from breaking routing logic.
 VALID_CATEGORIES = [
     "Bug Report",
     "Feature Request",
@@ -18,6 +27,8 @@ VALID_CATEGORIES = [
     "Incident/Outage"
 ]
 
+# Maps each validated category to the team that should handle the request.
+# Low-confidence or escalated records are handled separately.
 ROUTING_MAP = {
     "Bug Report": "Engineering",
     "Feature Request": "Product",
@@ -30,6 +41,9 @@ def extract_money_amounts(text):
     amounts = re.findall(r"\$([\d,]+(?:\.\d{1,2})?)", text)
     return [float(amount.replace(",", "")) for amount in amounts]
 
+# Extracts concrete entities using deterministic rules.
+# This complements the LLM because regex is more reliable for exact values
+# such as invoice numbers, URLs, error codes, dollar amounts, and timestamps.
 def extract_identifiers(text):
     identifiers = []
 
@@ -42,7 +56,7 @@ def extract_identifiers(text):
     invoices = re.findall(r"Invoice\s+#?\d+", text, re.IGNORECASE)
     identifiers.extend(invoices)
 
-    dollar_amounts = re.findall(r"\$[\d,]+(?:/\w+)?", text)
+    dollar_amounts = re.findall(r"\$[\d,]+(?:\.\d{1,2})?(?:/\w+)?", text)
     identifiers.extend(dollar_amounts)
 
     times = re.findall(r"\b\d{1,2}(?::\d{2})?\s?(?:am|pm|AM|PM)(?:\s?[A-Z]{2,4})?", text)
@@ -83,7 +97,8 @@ def clean_identifier(identifier):
 
     return identifier
 
-
+# Combines identifiers found by the LLM with identifiers found by regex rules.
+# Duplicates are removed so the final output stays clean and readable.
 def merge_identifiers(ai_identifiers, rule_identifiers):
     merged = []
     seen = set()
@@ -98,6 +113,9 @@ def merge_identifiers(ai_identifiers, rule_identifiers):
 
     return merged
 
+# Uses the LLM for reasoning-heavy tasks:
+# classification, priority estimation, core issue extraction,
+# urgency explanation, and summary generation.
 def classify_and_enrich(message):
     prompt = f"""
 You are an AI intake triage assistant for a B2B software company called ArcVault.
@@ -141,7 +159,7 @@ Customer message:
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=MODEL_NAME,
         temperature=0.1,
         response_format={"type": "json_object"},
         messages=[
@@ -153,14 +171,17 @@ Customer message:
     content = response.choices[0].message.content
     return json.loads(content)
 
-
+# Routes low-confidence records to human review.
+# Otherwise, the validated category determines the destination queue.
 def determine_route(category, confidence_score):
-    if confidence_score < 70:
+    if confidence_score < CONFIDENCE_ESCALATION_THRESHOLD:
         return "Human Review"
 
     return ROUTING_MAP.get(category, "Human Review")
 
-
+# Applies business-defined escalation rules.
+# Escalation is triggered by low confidence, outage language,
+# multi-user impact, or large billing discrepancies.
 def should_escalate(record, raw_message):
     text = raw_message.lower()
 
@@ -172,7 +193,7 @@ def should_escalate(record, raw_message):
         "definitely on yours"
     ]
 
-    if record["confidence_score"] < 70:
+    if record["confidence_score"] < CONFIDENCE_ESCALATION_THRESHOLD:
         return True
 
     if any(keyword in text for keyword in escalation_keywords):
@@ -182,11 +203,14 @@ def should_escalate(record, raw_message):
         amounts = extract_money_amounts(raw_message)
         if len(amounts) >= 2:
             difference = max(amounts) - min(amounts)
-            if difference > 500:
+            if difference > BILLING_DISCREPANCY_THRESHOLD:
                 return True
 
     return False
 
+# Validates and normalizes the LLM response before downstream logic uses it.
+# This prevents invalid categories, priorities, confidence scores, or identifiers
+# from breaking the workflow.
 def validate_llm_record(record):
     if record.get("category") not in VALID_CATEGORIES:
         record["category"] = "Technical Question"
@@ -207,6 +231,13 @@ def validate_llm_record(record):
 
     return record
 
+# Main workflow:
+# 1. Read input messages
+# 2. Classify and enrich with the LLM
+# 3. Validate the LLM output
+# 4. Add deterministic identifier extraction
+# 5. Apply escalation and routing logic
+# 6. Write final structured records to JSON
 def process_messages():
     with open("sample_inputs.json", "r", encoding="utf-8") as file:
         messages = json.load(file)

@@ -6,15 +6,16 @@
     "category": "Bug Report",
     "priority": "Medium",
     "confidence_score": 85,
-    "core_issue": "User is experiencing a 403 error when trying to log in after a recent update.",
+    "core_issue": "User is experiencing a 403 error when attempting to log in after a recent update.",
     "identifiers": [
       "arcvault.io/user/jsmith",
-      "403 error"
+      "403 error",
+      "last Tuesday"
     ],
-    "urgency_signal": "Medium urgency due to login failure affecting user access.",
+    "urgency_signal": "Medium urgency due to login issue affecting user access.",
     "routing_destination": "Engineering",
     "escalation_flag": false,
-    "summary": "The customer is unable to log in to their account due to a 403 error. This issue began after a recent update last Tuesday. It is important to investigate the cause of this error to restore access."
+    "summary": "The customer is unable to log in to their account due to a 403 error that began after a recent update. This issue needs to be investigated to restore access for the user."
   },
   {
     "id": 2,
@@ -28,10 +29,10 @@
       "audit logs",
       "bulk export"
     ],
-    "urgency_signal": "Medium urgency due to the compliance-heavy nature of their organization.",
+    "urgency_signal": "Medium urgency as the feature would significantly improve their compliance processes.",
     "routing_destination": "Product",
     "escalation_flag": false,
-    "summary": "The customer is interested in a bulk export feature for audit logs to improve efficiency in their compliance processes. Implementing this feature could save them significant time each month."
+    "summary": "The customer is a compliance-heavy organization and is requesting a bulk export feature for audit logs. They believe this feature would save them considerable time each month, indicating its importance to their operations."
   },
   {
     "id": 3,
@@ -40,16 +41,16 @@
     "category": "Billing Issue",
     "priority": "Medium",
     "confidence_score": 85,
-    "core_issue": "The customer is disputing an invoice charge that exceeds their contracted rate.",
+    "core_issue": "The customer is inquiring about a discrepancy in their invoice charge compared to their contract rate.",
     "identifiers": [
       "Invoice #8821",
       "$1,240",
       "$980/month"
     ],
-    "urgency_signal": "Medium urgency due to the financial discrepancy.",
+    "urgency_signal": "Medium urgency as the customer is seeking clarification on a billing issue.",
     "routing_destination": "Billing",
     "escalation_flag": false,
-    "summary": "The customer has raised a billing issue regarding Invoice #8821, which reflects a charge of $1,240. They believe this amount is incorrect based on their contracted rate of $980 per month and are requesting assistance to resolve the discrepancy."
+    "summary": "The customer has reported a billing discrepancy regarding Invoice #8821. They were charged $1,240, but their contract rate is $980/month. This issue requires investigation to ensure accurate billing."
   },
   {
     "id": 4,
@@ -67,7 +68,7 @@
     "urgency_signal": "Medium urgency as the customer is evaluating a switch in their authentication provider.",
     "routing_destination": "Support / IT",
     "escalation_flag": false,
-    "summary": "The customer is looking for guidance on configuring SSO with Okta. This inquiry suggests they are considering a change in their authentication provider, which may impact their current setup."
+    "summary": "The customer is looking for guidance on how to configure SSO with Okta. This inquiry is part of their evaluation process for switching authentication providers, indicating a potential upcoming change in their setup."
   },
   {
     "id": 5,
@@ -84,6 +85,6 @@
     "urgency_signal": "High urgency due to multiple users being affected.",
     "routing_destination": "Escalation",
     "escalation_flag": true,
-    "summary": "The customer reports that their dashboard stopped loading around 2pm EST and confirms that the issue is on the company's end. This incident affects multiple users, indicating a potential outage that needs immediate attention."
+    "summary": "The customer reports that their dashboard stopped loading around 2pm EST. This issue is affecting multiple users, indicating a potential outage that needs immediate attention."
   }
 ]
